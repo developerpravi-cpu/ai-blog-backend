@@ -24,12 +24,12 @@ app.get("/", (req, res) => {
   res.send("AI Blog Backend Running 🚀");
 });
 
-// DB
+// ✅ FIX 1: use env MongoDB
 mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log("MongoDB connected"))
   .catch((err) => console.log(err));
 
-// start server
+// ✅ FIX 2: dynamic port
 const PORT = process.env.PORT || 3001;
 
 app.listen(PORT, () => {
